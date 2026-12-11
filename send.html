@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body><pre id="s">loading</pre><script>
+(async()=>{const q=new URLSearchParams(location.search);const urls=(q.get('u')||'').split(',').filter(Boolean);
+const s=document.getElementById('s');const out=[];
+for(const u of urls){const r=await fetch(u);const b=await r.blob();out.push({name:u.split('/').pop(),type:b.type||'video/mp4',buf:await b.arrayBuffer()});s.textContent+='\n'+u+' '+b.size;}
+const t='https://business.facebook.com';
+function send(){ if(window.opener){window.opener.postMessage({hdsFiles:out},t,out.map(o=>o.buf));s.textContent+='\nsent';} else s.textContent+='\nno opener';}
+send(); setTimeout(()=>window.close(),3000);})().catch(e=>document.getElementById('s').textContent='ERR '+e);
+</script></body></html>
