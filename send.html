@@ -1,8 +1,10 @@
 <!DOCTYPE html><html><body><pre id="s">loading</pre><script>
-(async()=>{const q=new URLSearchParams(location.search);const urls=(q.get('u')||'').split(',').filter(Boolean);
-const s=document.getElementById('s');const out=[];
-for(const u of urls){const r=await fetch(u);const b=await r.blob();out.push({name:u.split('/').pop(),type:b.type||'video/mp4',buf:await b.arrayBuffer()});s.textContent+='\n'+u+' '+b.size;}
-const t='https://business.facebook.com';
-function send(){ const tw=(window.parent!==window)?window.parent:window.opener; if(tw){tw.postMessage({hdsFiles:out},t,out.map(o=>o.buf));s.textContent+='\nsent';} else s.textContent+='\nno opener';}
-send(); })().catch(e=>document.getElementById('s').textContent='ERR '+e);
+const T='https://business.facebook.com';
+const tw=(window.parent!==window)?window.parent:window.opener;
+function P(m){document.getElementById('s').textContent+='\n'+m; if(tw) tw.postMessage({hdsProg:m},T);}
+(async()=>{const q=new URLSearchParams(location.search);const urls=(q.get('u')||'').split(',').filter(Boolean);const out=[];
+P('start '+urls.length);
+for(const u of urls){const r=await fetch(u,{cache:'no-store'});P('status '+r.status);const b=await r.blob();out.push({name:u.split('/').pop().split('?')[0],type:b.type||'video/mp4',buf:await b.arrayBuffer()});P('got '+b.size);}
+tw.postMessage({hdsFiles:out},T,out.map(o=>o.buf));P('sent');
+})().catch(e=>P('ERR '+e));
 </script></body></html>
