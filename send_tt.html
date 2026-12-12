@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><body><pre id="s">loading</pre><script>
+const T='https://www.tiktok.com';
+const tw=(window.parent!==window)?window.parent:window.opener;
+function P(m){document.getElementById('s').textContent+='\n'+m; if(tw) tw.postMessage({hdsProg:m},T);}
+(async()=>{const q=new URLSearchParams(location.search);const urls=(q.get('u')||'').split(',').filter(Boolean);const out=[];
+P('start '+urls.length);
+for(const u of urls){const r=await fetch(u,{cache:'no-store'});P('status '+r.status);const b=await r.blob();out.push({name:u.split('/').pop().split('?')[0],type:b.type||'video/mp4',buf:await b.arrayBuffer()});P('got '+b.size);}
+tw.postMessage({hdsFiles:out},T,out.map(o=>o.buf));P('sent');
+})().catch(e=>P('ERR '+e));
+</script></body></html>
